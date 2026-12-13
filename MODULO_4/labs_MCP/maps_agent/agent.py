@@ -20,7 +20,7 @@ if not google_maps_api_key:
     )
 
 root_agent = LlmAgent(
-    model=os.environ.get("MODEL", "gemini-2.5-flash"),
+    model=os.environ.get("MODEL", "gemini-3.5-flash-lite"),
     name="maps_mcp_client_agent",
     instruction=(
         "Usá las herramientas de Google Maps disponibles para responder preguntas "

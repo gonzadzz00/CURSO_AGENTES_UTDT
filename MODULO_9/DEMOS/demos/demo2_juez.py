@@ -72,8 +72,8 @@ from metricas import costo, juez_tolerante  # noqa: E402
 
 # ── Configuración de los jueces ─────────────────────────────────────────────
 
-# El mismo modelo que usa el agente (MODEL_NAME en .env; por defecto, gemini-2.5-flash).
-MODELO_JUEZ = os.environ.get("MODEL_NAME", "gemini-2.5-flash")
+# El mismo modelo que usa el agente (MODEL_NAME en .env; por defecto, gemini-3.5-flash-lite).
+MODELO_JUEZ = os.environ.get("MODEL_NAME", "gemini-3.5-flash-lite")
 
 # Las dos rúbricas que recibe el juez de rúbricas; cada una se contesta con sí / no.
 RUBRICAS = [

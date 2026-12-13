@@ -72,7 +72,7 @@ def after_model_callback_enhance(
 travel_response_enhancer_agent = LlmAgent(
     name="travel_response_enhancer_agent",
     description="A travel assistant that enhances LLM responses with structured data extraction and quick links.",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="""You are a helpful travel assistant.
 If a user asks to book a flight, confirm the booking with made-up details including a flight number (e.g., BA245, AF1800), origin city, destination city, and date (YYYY-MM-DD format).
 If a user asks about policies, provide a general answer.

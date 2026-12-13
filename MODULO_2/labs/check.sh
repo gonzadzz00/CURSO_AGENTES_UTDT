@@ -23,7 +23,7 @@ logging.getLogger("google_genai.models").setLevel(logging.ERROR)
 from google import genai
 c = genai.Client()
 bad = 0
-for m in ("gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-pro"):
+for m in ("gemini-3.5-flash-lite-lite", "gemini-3.5-flash-lite", "gemini-2.5-pro"):
     try:
         r = c.models.generate_content(model=m, contents="Respondé solo: ok")
         print(f"  ✓ {m}: {(r.text or '').strip()[:20]!r}")

@@ -110,13 +110,13 @@ Se compararon dos configuraciones sobre ~25 pares que elegimos a mano (16 «sens
 - Reconstrucción **desde un volumen vacío**: 100 personas, 54 skills, 400 `KNOWS`, 1319 `SIMILAR_SKILLSET`, 25 `SIMILAR_SEMANTIC`, 9 comunidades con GDS (16, 15, 13, 11, 11, 9, 9, 9, 7), índice `ONLINE`.
   Correr el módulo 1 dos veces da los mismos conteos. Las 1319 relaciones y las 9 comunidades no dependen de los embeddings: son las mismas en cada reconstrucción.
 - Los datos que baja `descargar_datos.py` son idénticos (contenido) a los usados en clase.
-- Agente: **21 de 21 corridas** (7 preguntas × 3) usaron las herramientas esperadas y 0 de 21 nombraron personas sin respaldo en las herramientas, con `gemini-2.5-flash` y también con `gemini-3.8-flash`.
+- Agente: **21 de 21 corridas** (7 preguntas × 3) usaron las herramientas esperadas y 0 de 21 nombraron personas sin respaldo en las herramientas, con `gemini-3.5-flash-lite` y también con `gemini-3.8-flash`.
   La conversación de tres turnos de la guía (skills relacionadas → quién las sabe → parecidos de esas personas) encadenó las herramientas esperadas en 5 de 5 corridas.
 - `03_extraccion.py` (apéndice) es la versión adaptada a AI Studio del script que se probó en clase; **la versión adaptada no se corrió**, solo se revisó de forma estática.
 - Las 45 consultas de `guia_demo_KG.md` se ejecutaron contra la base y devuelven filas, y 22 cifras citadas en la guía se verificaron contra la base. **No se abrió el visualizador de Neo4j** para comprobar cómo se dibuja cada consulta.
 
 **No verificado / límites:**
-- **No se probó con una clave de AI Studio recién creada.** Las corridas usaron los mismos modelos de Gemini (`gemini-embedding-001`, `gemini-2.5-flash`, `gemini-3.8-flash`) a través de otro endpoint de Google. Con una clave
+- **No se probó con una clave de AI Studio recién creada.** Las corridas usaron los mismos modelos de Gemini (`gemini-embedding-001`, `gemini-3.5-flash-lite`, `gemini-3.8-flash`) a través de otro endpoint de Google. Con una clave
   gratuita nueva, Google puede restringir el acceso a algunos modelos 2.5 (y la capa gratuita tiene límite de pedidos por minuto y por día): si pasa, `./run.sh check` te lo dice y podés poner otro modelo en `DEMO_MODEL` (ver `.env.example`).
 - Solo se probó en **Linux** con Python 3.12. No se probó en macOS ni en Windows/WSL.
 - Son **3 repeticiones por pregunta**: no es una tasa de aciertos. Gemini puede variar entre corridas, y a veces el agente responde distinto a lo que muestra la guía.

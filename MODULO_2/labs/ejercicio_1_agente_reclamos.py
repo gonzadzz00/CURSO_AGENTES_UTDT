@@ -186,7 +186,7 @@ def listar_reclamos_titular(nombre_titular: str) -> dict:
 
 agente_reclamos = LlmAgent(
     name="agente_reclamos_tarjeta",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="""
     Sos un agente de la mesa de reclamos de tarjetas de crédito de una entidad financiera.
     Tu objetivo es ayudar a los titulares a gestionar sus reclamos.

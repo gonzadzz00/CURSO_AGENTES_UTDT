@@ -59,7 +59,7 @@ Si ya tenés un proyecto de GCP con la API de Vertex AI habilitada:
    GOOGLE_CLOUD_LOCATION=us-central1
    ```
 
-En ambos casos, el modelo usado es `gemini-2.5-flash` (rápido y con buena relación costo/calidad para estos ejemplos).
+En ambos casos, el modelo usado es `gemini-3.5-flash-lite` (rápido y con buena relación costo/calidad para estos ejemplos).
 
 ⚠️ **Excepción — `multi_model/`:** este ejemplo enruta dos de sus tres agentes vía LiteLLM (`gemini/` provider), que autentica con `GOOGLE_API_KEY` y no con las credenciales de Vertex AI. Por eso **requiere la Opción A** aunque el resto del tutorial use la Opción B. Ver su propio `README.md`.
 
@@ -90,7 +90,7 @@ Los tres primeros ejemplos se corrieron de punta a punta contra la API real (ví
 
 `sessions_and_agents`, `multi_model` y `agents_and_callbacks` se sumaron y probaron el **2026-09-08**:
 - `sessions_and_agents` corrió de punta a punta vía Vertex AI (Opción B), inyectando y leyendo correctamente el estado de sesión.
-- `multi_model` corrió de punta a punta con una API key real de AI Studio (Opción A): `ResearchAgent` (Gemini nativo, con `google_search`) → `LinkedInPostsAgent` + `InstagramReelScriptAgent` en paralelo (ambos vía LiteLLM) → `PostsMergerAgent`. Nota: `gemini-2.5-flash-lite` dejó de estar disponible para cuentas nuevas de AI Studio, así que el modelo barato usado vía LiteLLM quedó en `gemini-3.5-flash-lite` — si en el futuro este también deja de estar disponible, hay que actualizar `LITELLM_GEMINI_MODEL` en el `.env`.
+- `multi_model` corrió de punta a punta con una API key real de AI Studio (Opción A): `ResearchAgent` (Gemini nativo, con `google_search`) → `LinkedInPostsAgent` + `InstagramReelScriptAgent` en paralelo (ambos vía LiteLLM) → `PostsMergerAgent`. Nota: `gemini-3.5-flash-lite-lite` dejó de estar disponible para cuentas nuevas de AI Studio, así que el modelo barato usado vía LiteLLM quedó en `gemini-3.5-flash-lite` — si en el futuro este también deja de estar disponible, hay que actualizar `LITELLM_GEMINI_MODEL` en el `.env`.
 - `agents_and_callbacks`: los 5 sub-ejemplos importan sin error; se corrió de punta a punta contra Vertex AI (Opción B) el `example_01_agent_lifecycle_logging`, confirmando los logs `[BEFORE AGENT]`/`[AFTER AGENT]` con `session_id` y duración. Los otros 4 (sanitización de input, enhancement de respuesta, validación de args de tool, y caching de tool) no se probaron interacción por interacción — están listos para probarlos en clase con `adk web`, siguiendo los escenarios sugeridos en cada `README.md`.
 
 La vía A (Google AI Studio) se dejó bien configurada en el código y los `.env.example` (y se verificó que, tal como quedan los archivos, no cae en la trampa de la sección de arriba), pero no se probó con una API key real en este entorno — antes de una clase en vivo, conviene correr al menos uno con esa opción para confirmar.

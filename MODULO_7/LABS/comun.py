@@ -81,17 +81,17 @@ from google.genai import types
 
 from tareas import es_correcta, extraer_numero
 
-MODEL = os.environ.get("DEMO_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("DEMO_MODEL", "gemini-3.5-flash-lite")
 # Llamadas simultáneas al modelo. La API limita las solicitudes por minuto y por proyecto
 # (en el nivel gratuito, bastante): con 2 hay menos 429. Subilo si tu cuota lo permite.
 CONCURRENCIA = int(os.environ.get("DEMO_CONCURRENCIA", "2"))
 
 # ─── Costo medido ───────────────────────────────────────────────────────────────────
-# Precios de lista de gemini-2.5-flash en el nivel de pago de la Gemini API (página de
+# Precios de lista de gemini-3.5-flash-lite en el nivel de pago de la Gemini API (página de
 # precios, verificada el 2026-10-19): entrada $0.30 y salida $2.50 por millón de tokens; el
 # razonamiento («thinking») se cobra como salida. En el nivel gratuito no se cobra: el
 # número es la referencia de lo que costaría. Los embeddings no se cuentan (despreciables).
-# Los precios son los de gemini-2.5-flash; con otro DEMO_MODEL el costo es solo aproximado.
+# Los precios son los de gemini-3.5-flash-lite; con otro DEMO_MODEL el costo es solo aproximado.
 PRECIO_ENTRADA_USD = 0.30
 PRECIO_SALIDA_USD = 2.50
 TOPE_USD = float(os.environ.get("DEMO_TOPE_USD", "0.60"))     # corta la corrida si lo supera

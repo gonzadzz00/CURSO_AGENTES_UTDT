@@ -23,7 +23,7 @@ load_dotenv(RAIZ / ".env")  # GOOGLE_API_KEY y el resto de la configuración
 # Variables TALENT_*: así no chocan con un NEO4J_URI que ya tengas definido para otros proyectos.
 NEO4J_URI = f"bolt://127.0.0.1:{os.getenv('TALENT_BOLT_PORT', '7688')}"
 NEO4J_AUTH = ("neo4j", os.getenv("TALENT_NEO4J_PASSWORD", "demo-talent-local"))
-DEMO_MODEL = os.getenv("DEMO_MODEL", "gemini-2.5-flash")
+DEMO_MODEL = os.getenv("DEMO_MODEL", "gemini-3.5-flash-lite")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "gemini-embedding-001")
 DIM = 768  # gemini-embedding-001 devuelve 3072 por defecto; se pide 768 y el índice vectorial se crea con la misma dimensión
 INDICE_SKILLS = "skill_emb"

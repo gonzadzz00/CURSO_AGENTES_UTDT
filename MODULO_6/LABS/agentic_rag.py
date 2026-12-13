@@ -41,7 +41,7 @@ from hybrid import retriever
 #   El modelo (Gemini) y los dos límites que fija el código: MAX_K (fragmentos
 #   por búsqueda) y MAX_SALTOS (saltos del grafo).
 # ══════════════════════════════════════════════════════════════════════════════
-DEMO_MODEL = os.environ.get("DEMO_MODEL", "gemini-2.5-flash")
+DEMO_MODEL = os.environ.get("DEMO_MODEL", "gemini-3.5-flash-lite")
 MAX_K = 5
 MAX_SALTOS = 5  # tope de código para cualquier recorrido del grafo
 

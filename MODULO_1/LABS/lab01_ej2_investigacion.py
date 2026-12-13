@@ -107,13 +107,13 @@ def buscar_informacion(query: str) -> str:
 
 planificador_agente = Agent(
     name="planificador_investigacion",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="Sos un asistente de investigación. Tu tarea es planificar una investigación.",
 )
 
 sintetizador_agente = Agent(
     name="sintetizador_investigacion",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="Sos un experto en síntesis de información técnica. Escribís en español claro y preciso.",
 )
 

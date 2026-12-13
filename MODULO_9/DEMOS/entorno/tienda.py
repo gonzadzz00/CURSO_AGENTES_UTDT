@@ -37,7 +37,7 @@ from google.adk.tools import FunctionTool  # noqa: E402
 
 # ── Configuración ───────────────────────────────────────────────────────────
 
-MODELO = os.environ.get("MODEL_NAME", "gemini-2.5-flash")
+MODELO = os.environ.get("MODEL_NAME", "gemini-3.5-flash-lite")
 
 # Si el servicio contesta «cuota excedida» (429) o «no disponible» (503), la librería espera y
 # repite el pedido (con la capa gratuita es lo esperable). No cambia lo que se mide: la espera

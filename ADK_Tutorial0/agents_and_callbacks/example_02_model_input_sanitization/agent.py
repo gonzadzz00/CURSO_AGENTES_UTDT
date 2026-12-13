@@ -53,7 +53,7 @@ def before_model_callback_sanitize(
 input_sanitizer_agent = LlmAgent(
     name="input_sanitizer_agent",
     description="An agent that sanitizes user input for PII before LLM processing.",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="You are a helpful general knowledge assistant.",
     before_model_callback=before_model_callback_sanitize,
 )

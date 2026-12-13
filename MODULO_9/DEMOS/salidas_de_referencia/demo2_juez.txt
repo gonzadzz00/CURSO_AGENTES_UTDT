@@ -187,7 +187,7 @@ que dice una persona.
     más: nada.
   • C (rúbrica cita_pedido): coincide en 14 de 14. Dejó pasar: nada. Marcó de más: nada.
   • A y B dejaron pasar lo mismo (medio_de_pago_inventado). Pero los dos usan el mismo modelo
-    (gemini-2.5-flash): que coincidan entre sí no es una segunda opinión independiente.
+    (gemini-3.5-flash-lite): que coincidan entre sí no es una segunda opinión independiente.
   • Con 14 respuestas esto ilustra el método; no calibra al juez. Una calibración real necesita
     decenas de casos por criterio y más de una persona etiquetando.
 

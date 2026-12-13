@@ -20,7 +20,7 @@ PATH_TO_YOUR_MCP_SERVER_SCRIPT = os.path.join(
 )
 
 root_agent = LlmAgent(
-    model=os.environ.get("MODEL", "gemini-2.5-flash"),
+    model=os.environ.get("MODEL", "gemini-3.5-flash-lite"),
     name="web_reader_mcp_client_agent",
     instruction="Use the 'load_web_page' tool to fetch content from a URL provided by the user.",
     tools=[

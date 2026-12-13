@@ -29,7 +29,7 @@ from google.genai.types import Content, Part
 #   El modelo (Gemini) y los servicios de sesión y de memoria, que viven en
 #   RAM.
 # ══════════════════════════════════════════════════════════════════════════════
-MODEL = os.environ.get("DEMO_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("DEMO_MODEL", "gemini-3.5-flash-lite")
 
 session_service = InMemorySessionService()
 memory_service = InMemoryMemoryService()

@@ -1,7 +1,7 @@
 # Ejercicio 2 — Pipeline multiagente con procesamiento paralelo
 
 **Archivo**: [`../ejercicio_2_pipeline_paralelo.py`](../ejercicio_2_pipeline_paralelo.py) · **Correr**: `./run.sh 2`
-**Modelo**: `gemini-2.5-flash` (los 4 agentes) · **Tiempo**: ~30 s · **Llamadas**: ~18
+**Modelo**: `gemini-3.5-flash-lite` (los 4 agentes) · **Tiempo**: ~30 s · **Llamadas**: ~18
 
 ## Qué resuelve
 

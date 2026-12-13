@@ -19,7 +19,7 @@ TARGET_FOLDER_PATH = os.path.join(
 )
 
 root_agent = LlmAgent(
-    model=os.environ.get("MODEL", "gemini-2.5-flash"),
+    model=os.environ.get("MODEL", "gemini-3.5-flash-lite"),
     name="filesystem_assistant_agent",
     instruction="Help the user manage their files. You can list files, read files, etc.",
     tools=[

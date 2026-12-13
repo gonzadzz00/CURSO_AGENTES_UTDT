@@ -38,7 +38,7 @@ logging.getLogger("google_genai.models").setLevel(logging.ERROR)
 
 analizador_sentimiento = LlmAgent(
     name="analizador_sentimiento",
-    model="gemini-2.5-flash",  # Modelo liviano para tarea estructurada
+    model="gemini-3.5-flash-lite",  # Modelo liviano para tarea estructurada
     instruction="""
     Analizás el sentimiento emocional del mensaje del cliente.
     Respondé ÚNICAMENTE con un JSON válido con este formato exacto:
@@ -53,7 +53,7 @@ analizador_sentimiento = LlmAgent(
 
 analizador_urgencia = LlmAgent(
     name="analizador_urgencia",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="""
     Evaluás la urgencia del mensaje del cliente.
     Respondé ÚNICAMENTE con un JSON válido con este formato exacto:
@@ -68,7 +68,7 @@ analizador_urgencia = LlmAgent(
 
 clasificador_tema = LlmAgent(
     name="clasificador_tema",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="""
     Clasificás el tema principal del mensaje del titular en el contexto de una mesa de
     reclamos de tarjeta de crédito.
@@ -90,7 +90,7 @@ clasificador_tema = LlmAgent(
 
 agregador = LlmAgent(
     name="agregador_analisis",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="""
     Recibís los análisis de sentimiento, urgencia y clasificación de un mensaje de cliente.
     Tu tarea es sintetizarlos en una recomendación de acción clara para el agente de soporte.

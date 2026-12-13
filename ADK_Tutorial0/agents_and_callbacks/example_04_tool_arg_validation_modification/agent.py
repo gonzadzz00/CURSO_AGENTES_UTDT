@@ -74,7 +74,7 @@ meeting_scheduler_agent = LlmAgent(
     name="meeting_scheduler_agent",
     description="An agent that schedules meetings and validates inputs.",
     tools=[schedule_meeting_tool],
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="You are a meeting scheduling assistant. When asked to schedule a meeting, gather the date (YYYY-MM-DD), topic, attendees (as a list), and a time preference (e.g., '10:00 AM', 'afternoon', 'morning'). Then use the 'schedule_meeting_tool'.",
     before_tool_callback=before_tool_callback_schedule,
 )

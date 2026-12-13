@@ -59,8 +59,8 @@ La API key gratuita tiene límites por minuto y por día, distintos para cada mo
 
 | Ejercicio | Llamadas | Modelos | Comentario |
 |---|---|---|---|
-| 1 | ~6–18 | `gemini-2.5-flash` | 6 casos × 1 a 3 turnos con tool calls |
-| 2 | **~18** | `gemini-2.5-flash` | el que más rápido agota la cuota: 3 requests simultáneos, ×3 mensajes, ×2 modos |
+| 1 | ~6–18 | `gemini-3.5-flash-lite` | 6 casos × 1 a 3 turnos con tool calls |
+| 2 | **~18** | `gemini-3.5-flash-lite` | el que más rápido agota la cuota: 3 requests simultáneos, ×3 mensajes, ×2 modos |
 | 3 | ~10 | `flash-lite` + `flash` + **`pro`** | 2 de 5 queries caen en `pro`, que suele tener la cuota gratuita más ajustada |
 | bonus | ~2 | `flash-lite` + `pro` | una corrida por modelo |
 
@@ -88,7 +88,7 @@ google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED
    - Ejercicio 2 → dejar **un solo** mensaje en `MENSAJES_TEST` (pasa de ~18 llamadas a ~6).
    - Ejercicio 3 → dejar **dos** casos en `QUERIES_EVALUACION`, uno simple y uno complejo (pasa de ~10 llamadas a ~4). Alcanza para ver el contraste de costo, que es el punto.
 3. **Espaciar las llamadas.** En el Ejercicio 2, un `await asyncio.sleep(20)` entre mensajes dentro del loop de `main()`; en el Ejercicio 3, un `time.sleep(10)` entre casos. Tarda más y no falla.
-4. **Ojo con `gemini-2.5-pro`.** Suele ser el modelo con la cuota gratuita más ajustada, y el Ejercicio 3 lo invoca para las queries que el router clasifica como "complejas". Si solo falla ahí, cambiá `MODELO_MAP["compleja"]` por `"gemini-2.5-flash"` en `ejercicio_3_routing_dinamico.py`: el patrón de routing queda idéntico, solo cambian los números de costo.
+4. **Ojo con `gemini-2.5-pro`.** Suele ser el modelo con la cuota gratuita más ajustada, y el Ejercicio 3 lo invoca para las queries que el router clasifica como "complejas". Si solo falla ahí, cambiá `MODELO_MAP["compleja"]` por `"gemini-3.5-flash-lite"` en `ejercicio_3_routing_dinamico.py`: el patrón de routing queda idéntico, solo cambian los números de costo.
 5. **No corras los tres ejercicios el mismo día** si estás con la cuota justa.
 
 > Esto también es contenido, no solo un obstáculo: en producción la cuota es un componente de arquitectura que entra en el presupuesto y necesita una política de reintento con backoff. Un agente que se cae con un 429 no es un agente confiable.

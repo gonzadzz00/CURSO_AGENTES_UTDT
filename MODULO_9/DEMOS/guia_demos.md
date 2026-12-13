@@ -99,7 +99,7 @@ pip install -r requirements.txt           # google-adk[eval]==2.12.0, python-dot
 cp .env.example .env                       # y pegar tu API key de Google AI Studio
 ```
 
-`.env` define `GOOGLE_API_KEY` (tu API key gratuita de [Google AI Studio](https://aistudio.google.com/apikey)), `GOOGLE_GENAI_USE_VERTEXAI=FALSE` y, opcionalmente, `MODEL_NAME` (por defecto, `gemini-2.5-flash`; lo usan el agente y los jueces). **No subas tu `.env` a ningún repositorio**: ya está ignorado por git.
+`.env` define `GOOGLE_API_KEY` (tu API key gratuita de [Google AI Studio](https://aistudio.google.com/apikey)), `GOOGLE_GENAI_USE_VERTEXAI=FALSE` y, opcionalmente, `MODEL_NAME` (por defecto, `gemini-3.5-flash-lite`; lo usan el agente y los jueces). **No subas tu `.env` a ningún repositorio**: ya está ignorado por git.
 
 **Un modelo que tu key quizás no tenga.** Google limita los modelos 2.5 a quienes ya los usaron. Si tu key es nueva y la primera llamada falla con un error de modelo no encontrado o no disponible, probá uno más nuevo, por ejemplo `MODEL_NAME=gemini-3.8-flash`. Otro modelo puede tardar más y juzgar distinto: las cifras de referencia y las estimaciones de costo son de 2.5 Flash.
 
@@ -387,7 +387,7 @@ Lo que se ve: el juez A tomó la respuesta como una sola oración y la dio por r
     más: nada.
   • C (rúbrica cita_pedido): coincide en 14 de 14. Dejó pasar: nada. Marcó de más: nada.
   • A y B dejaron pasar lo mismo (medio_de_pago_inventado). Pero los dos usan el mismo modelo
-    (gemini-2.5-flash): que coincidan entre sí no es una segunda opinión independiente.
+    (gemini-3.5-flash-lite): que coincidan entre sí no es una segunda opinión independiente.
   • Con 14 respuestas esto ilustra el método; no calibra al juez. Una calibración real necesita
     decenas de casos por criterio y más de una persona etiquetando.
 ```
@@ -567,7 +567,7 @@ adk web demo_con_adk_evals             # abre la interfaz; el servidor lista el 
 - **`:taza_rota`** al final del archivo elige un caso (`:caso1,caso2` elige varios).
 - **Sin `--config_file_path`**, `adk eval` usa el `test_config.json` que está junto al conjunto de casos.
 - **Costos orientativos**, a precio de lista (estimados; ADK no informa los tokens de los jueces): un caso con el veredicto, unos USD 0,04; los siete, unos USD 0,25; el diagnóstico de los siete, unos USD 0,01 (no usa jueces); el control negativo, unos USD 0,05; `pytest` con `num_runs=2`, del orden de USD 0,5.
-- **Si tu key no accede a `gemini-2.5-flash`**, hay que cambiar el modelo en dos lugares: `MODEL_NAME` en `.env` (lo usa el agente) y `"judge_model"` en `soporte_tienda/test_config.json` (aparece dos veces, una por juez). El diagnóstico no usa jueces. `MODEL_NAME` no llega a los jueces de estos JSON.
+- **Si tu key no accede a `gemini-3.5-flash-lite`**, hay que cambiar el modelo en dos lugares: `MODEL_NAME` en `.env` (lo usa el agente) y `"judge_model"` en `soporte_tienda/test_config.json` (aparece dos veces, una por juez). El diagnóstico no usa jueces. `MODEL_NAME` no llega a los jueces de estos JSON.
 - **El archivo `evaluar_con_pytest.py` no se llama `test_*.py` a propósito**, para que `pytest` desde `DEMOS/` no lo recoja y no gaste en la suite de $0.
 
 ### Cómo leer la salida de `adk eval`

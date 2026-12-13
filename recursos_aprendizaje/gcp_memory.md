@@ -87,7 +87,7 @@ A diferencia de Sessions (que guarda logs lineales de una conversación activa),
 
 ### 3.1 Ingesta y extracción (async `GenerateMemories`)
 
-Consume transcripciones crudas de Sessions o JSONs externos mediante operaciones asíncronas. Un LLM ligero (por defecto `gemini-2.5-flash`) procesa el diálogo analizando Memory Topics:
+Consume transcripciones crudas de Sessions o JSONs externos mediante operaciones asíncronas. Un LLM ligero (por defecto `gemini-3.5-flash-lite`) procesa el diálogo analizando Memory Topics:
 
 - **Managed Topics**: reglas predefinidas de la plataforma (`USER_PERSONAL_INFO`, `USER_PREFERENCES`, `EXPLICIT_INSTRUCTIONS`).
 - **Custom Topics**: tópicos definidos por el desarrollador mediante `CustomizationConfig` para capturar lógica del dominio de negocio.

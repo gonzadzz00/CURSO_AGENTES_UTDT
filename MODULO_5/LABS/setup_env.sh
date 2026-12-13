@@ -10,7 +10,7 @@
 # La key nunca se guarda en disco: solo vive en las variables de tu sesión de shell.
 
 export GOOGLE_GENAI_USE_VERTEXAI=FALSE
-export ADK_MODEL="${ADK_MODEL:-gemini-2.5-flash}"
+export ADK_MODEL="${ADK_MODEL:-gemini-3.5-flash-lite}"
 
 if [ -z "${GOOGLE_API_KEY:-}" ] && [ -n "${GEMINI_API_KEY:-}" ]; then
   export GOOGLE_API_KEY="$GEMINI_API_KEY"

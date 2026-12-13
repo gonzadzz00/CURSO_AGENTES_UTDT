@@ -1,7 +1,7 @@
 # Ejercicio 1 — Agente de reclamos con gate de aprobación humana
 
 **Archivo**: [`../ejercicio_1_agente_reclamos.py`](../ejercicio_1_agente_reclamos.py) · **Correr**: `./run.sh 1`
-**Modelo**: `gemini-2.5-flash` · **Tiempo**: 1–2 min · **Llamadas**: ~12–18
+**Modelo**: `gemini-3.5-flash-lite` · **Tiempo**: 1–2 min · **Llamadas**: ~12–18
 
 ## Qué resuelve
 

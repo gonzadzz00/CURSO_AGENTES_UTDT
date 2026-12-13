@@ -46,7 +46,7 @@ def after_agent_callback(callback_context: CallbackContext) -> Optional[types.Co
 lifecycle_logger_agent = LlmAgent(
     name="lifecycle_logger_agent",
     description="An agent that logs its interaction lifecycle.",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="You are an echo agent. Repeat the user's message.",
     before_agent_callback=before_agent_callback,
     after_agent_callback=after_agent_callback,

@@ -1,7 +1,7 @@
 # Bonus — La misma query, dos modelos
 
 **Archivo**: [`../demo_dos_modelos.py`](../demo_dos_modelos.py) · **Correr**: `./run.sh simple` y `./run.sh compleja`
-**Modelos**: `gemini-2.5-flash-lite` (barato) vs. `gemini-2.5-pro` (caro) · **Tiempo**: ~10 s / ~30–40 s · **Llamadas**: 2 por corrida
+**Modelos**: `gemini-3.5-flash-lite-lite` (barato) vs. `gemini-2.5-pro` (caro) · **Tiempo**: ~10 s / ~30–40 s · **Llamadas**: 2 por corrida
 
 No es un ejercicio del lab: es un experimento chico para instalar la idea del Ejercicio 3 antes de automatizarla.
 
@@ -26,7 +26,7 @@ Toma una query (`simple` o `compleja`, según el argumento), la manda a los dos 
 **Simple** (2026-09-29):
 
 ```text
---- gemini-2.5-flash-lite ---
+--- gemini-3.5-flash-lite-lite ---
 cobro_duplicado
   latencia 2455ms | tokens ~45 | costo $0.00000494
 --- gemini-2.5-pro ---

@@ -26,7 +26,7 @@ cp .env.example .env                       # y pegar tu API key
 |---|---|
 | `GOOGLE_API_KEY` | tu API key de [Google AI Studio](https://aistudio.google.com/apikey) (es gratis) |
 | `GOOGLE_GENAI_USE_VERTEXAI` | `FALSE`: usa AI Studio con tu key |
-| `MODEL_NAME` | opcional: el modelo del agente y de los jueces (por defecto, `gemini-2.5-flash`) |
+| `MODEL_NAME` | opcional: el modelo del agente y de los jueces (por defecto, `gemini-3.5-flash-lite`) |
 
 La versión de ADK está fijada porque las métricas de evaluación cambiaron entre 2.10 y 2.12. Se probó con Python 3.12.
 

@@ -39,7 +39,7 @@ from adk_util import con_reintentos_async
 from servicios_memoria import SqliteFaissMemoryService
 
 DATOS = pathlib.Path(__file__).resolve().parent / "datos_memoria_faiss"
-MODELO = os.environ.get("DEMO_MODEL", "gemini-2.5-flash")
+MODELO = os.environ.get("DEMO_MODEL", "gemini-3.5-flash-lite")
 DB_SESIONES, DB_MEMORIA = DATOS / "sesiones.db", DATOS / "memoria_faiss.db"
 APP = "asistente_normativa"
 OFICIAL_44, OFICIAL_51, OFICIAL_99 = "oficial_cuentas_44", "oficial_cuentas_51", "oficial_cuentas_99"

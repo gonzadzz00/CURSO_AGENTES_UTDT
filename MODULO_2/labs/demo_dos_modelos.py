@@ -14,7 +14,7 @@ Uso:
 Credenciales: la API key de AI Studio que va en .env (ver README.md).
 Usar ./run.sh simple  |  ./run.sh compleja
 
-Modelos: gemini-2.5-flash-lite (barato) y gemini-2.5-pro (caro) — mismos $
+Modelos: gemini-3.5-flash-lite-lite (barato) y gemini-2.5-pro (caro) — mismos $
 por millón de tokens que MODELOS_CONFIG en ejercicio_3_routing_dinamico.py.
 Precios de referencia según https://ai.google.dev/gemini-api/docs/pricing —
 verificar antes de usarlos para una decisión real, pueden cambiar.
@@ -32,7 +32,7 @@ import logging
 logging.getLogger("google_genai.models").setLevel(logging.ERROR)
 
 MODELOS_CONFIG = {
-    "gemini-2.5-flash-lite": {"input_cost_per_mtok": 0.10, "output_cost_per_mtok": 0.40},
+    "gemini-3.5-flash-lite-lite": {"input_cost_per_mtok": 0.10, "output_cost_per_mtok": 0.40},
     "gemini-2.5-pro": {"input_cost_per_mtok": 1.25, "output_cost_per_mtok": 10.00},
 }
 SYSTEM = "Sos un asistente de IA experto. Respondé en español, de forma clara y precisa."
@@ -77,7 +77,7 @@ def comparar(query: str) -> None:
     print("=" * 72)
     print(f"QUERY: {query}")
     print("=" * 72)
-    resultados = [correr(client, m, query) for m in ("gemini-2.5-flash-lite", "gemini-2.5-pro")]
+    resultados = [correr(client, m, query) for m in ("gemini-3.5-flash-lite-lite", "gemini-2.5-pro")]
     for x in resultados:
         print(f"\n--- {x['modelo']} " + "-" * (66 - len(x["modelo"])))
         print(x["respuesta"].strip())

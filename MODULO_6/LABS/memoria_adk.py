@@ -48,7 +48,7 @@ def run_demo(coro):
 #   Gemini con una instrucción de asistente de normativa y, la línea clave,
 #   tools=[PreloadMemoryTool()]: sin ella el agente no ve la memoria.
 # ══════════════════════════════════════════════════════════════════════════════
-MODEL = os.environ.get("DEMO_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("DEMO_MODEL", "gemini-3.5-flash-lite")
 
 # Definición del agente de normativa
 normativa_agent = Agent(

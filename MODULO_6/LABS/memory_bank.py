@@ -103,7 +103,7 @@ import gemini_backend  # el LLM que extrae los hechos y decide cómo consolidarl
 from adk_util import con_reintentos_async  # reintenta ante cuota (429) o cortes de red
 from servicios_memoria import LocalMemoryBankService  # el servicio de memoria con hechos, versiones y consolidación
 
-MODELO = os.environ.get("DEMO_MODEL", "gemini-2.5-flash")
+MODELO = os.environ.get("DEMO_MODEL", "gemini-3.5-flash-lite")
 GEMINI = gemini_backend.GeminiBackend(MODELO)  # el LLM de extracción y consolidación (cuenta llamadas y tokens)
 
 DATOS = pathlib.Path(__file__).resolve().parent / "datos_memory_bank"  # no se versiona

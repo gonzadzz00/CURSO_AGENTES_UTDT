@@ -72,7 +72,7 @@ source setup_env.sh
 ```
 
 `setup_env.sh` deja `GOOGLE_GENAI_USE_VERTEXAI=FALSE` (modo API key) y define `ADK_MODEL`
-(por defecto `gemini-2.5-flash`). Si no exportaste la key antes, te la pide por teclado sin
+(por defecto `gemini-3.5-flash-lite`). Si no exportaste la key antes, te la pide por teclado sin
 mostrarla. La key solo vive en las variables de tu sesión de shell: **no la escribas en los
 scripts ni la subas a ningún repo**.
 

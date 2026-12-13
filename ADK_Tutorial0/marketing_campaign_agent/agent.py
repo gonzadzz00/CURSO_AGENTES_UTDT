@@ -4,10 +4,10 @@ try:
     from dotenv import load_dotenv
     load_dotenv()
 
-    MODEL_NAME = os.environ.get("GOOGLE_GENAI_MODEL", "gemini-2.5-flash")
+    MODEL_NAME = os.environ.get("GOOGLE_GENAI_MODEL", "gemini-3.5-flash-lite")
 except ImportError:
     print("Warning: python-dotenv not installed. Ensure API key is set")
-    MODEL_NAME = "gemini-2.5-flash"
+    MODEL_NAME = "gemini-3.5-flash-lite"
 
 from google.adk.agents import LlmAgent, SequentialAgent
 from google.adk.tools import google_search

@@ -87,7 +87,7 @@ empieza con muchos avisos `[EXPERIMENTAL]` y líneas `INFO`: lo útil arranca en
 Las salidas de una corrida de referencia están en `../salidas_de_referencia/adk_eval_*.txt`, sin
 esos avisos.
 
-**Si tu key no accede a `gemini-2.5-flash`** (Google limita los modelos 2.5 a quienes ya los
+**Si tu key no accede a `gemini-3.5-flash-lite`** (Google limita los modelos 2.5 a quienes ya los
 usaron), hay que cambiar el modelo en **dos lugares**: `MODEL_NAME` en `.env` (lo usa el agente) y
 `"judge_model"` en `soporte_tienda/test_config.json` (aparece dos veces: uno por juez). El
 diagnóstico no usa jueces. `MODEL_NAME` no llega a los jueces de estos JSON.

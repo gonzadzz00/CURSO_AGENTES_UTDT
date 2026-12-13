@@ -49,7 +49,7 @@ from google.adk.apps import App
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
-MODEL = os.getenv("ADK_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("ADK_MODEL", "gemini-3.5-flash-lite")
 
 # -------------------------------------------------------------------
 # 1. ESQUEMAS PYDANTIC (Contratos Tipados de Entrada / Salida)

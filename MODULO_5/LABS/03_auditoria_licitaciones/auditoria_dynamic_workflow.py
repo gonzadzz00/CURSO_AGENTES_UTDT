@@ -50,7 +50,7 @@ from google.adk.workflow import RetryConfig, START, node
 from google.adk.sessions import InMemorySessionService
 from google.genai import types as gtypes
 
-MODEL = os.getenv("ADK_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("ADK_MODEL", "gemini-3.5-flash-lite")
 MAX_DEPTH = 2
 UMBRAL_APROBACION_HUMANA = 100000.0  # USD
 

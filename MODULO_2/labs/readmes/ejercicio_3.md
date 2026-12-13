@@ -1,7 +1,7 @@
 # Ejercicio 3 — Dynamic Model Routing
 
 **Archivo**: [`../ejercicio_3_routing_dinamico.py`](../ejercicio_3_routing_dinamico.py) · **Correr**: `./run.sh 3`
-**Modelos**: `gemini-2.5-flash-lite` (clasifica) → `flash-lite` / `flash` / `pro` (ejecuta) · **Tiempo**: ~2 min · **Llamadas**: ~10
+**Modelos**: `gemini-3.5-flash-lite-lite` (clasifica) → `flash-lite` / `flash` / `pro` (ejecuta) · **Tiempo**: ~2 min · **Llamadas**: ~10
 
 > Ojo: hay **dos silencios largos** (~40 s cada uno) cuando una query cae en `gemini-2.5-pro`. No se colgó.
 
@@ -70,7 +70,7 @@ Ahorro real:              19.3%           <-- POSITIVO
 ## Para experimentar
 
 - Bajá `QUERIES_EVALUACION` a 2 casos (uno simple, uno complejo) si querés una corrida rápida.
-- Cambiá `MODELO_MAP["compleja"]` a `gemini-2.5-flash` y mirá cómo cambia el ahorro sin tocar el patrón.
+- Cambiá `MODELO_MAP["compleja"]` a `gemini-3.5-flash-lite` y mirá cómo cambia el ahorro sin tocar el patrón.
 - Corré `v2` con una mezcla 80/15/5: duplicá las queries simples y verás el ahorro subir.
 - Rompé el parseo (hacé que el clasificador devuelva texto libre) y confirmá que cae en `media`.
 

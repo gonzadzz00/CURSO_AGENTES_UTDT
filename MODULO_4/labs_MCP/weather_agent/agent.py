@@ -24,7 +24,7 @@ load_dotenv()
 WEATHER_SERVER = str(Path(__file__).parent.parent / "weather_mcp_server.py")
 
 root_agent = LlmAgent(
-    model=os.environ.get("MODEL", "gemini-2.5-flash"),
+    model=os.environ.get("MODEL", "gemini-3.5-flash-lite"),
     name="weather_mcp_client_agent",
     instruction=(
         "Sos un asistente de clima para ciudades argentinas. Usá las "

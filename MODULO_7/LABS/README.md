@@ -134,19 +134,19 @@ Todos los scripts aceptan `--help` sin ejecutar nada. Cada demo tarda unos minut
   y reintenta solo (10, 30, 60 y 60 segundos). Si se agota la **diaria**, hay que esperar a que se renueve
   (medianoche de la hora del Pacífico) o habilitar facturación en tu proyecto.
 - **El costo medido es una referencia.** Con la capa gratuita no se cobra nada. `COSTO MEDIDO` calcula cuánto
-  costaría a los precios de lista de `gemini-2.5-flash` en el nivel de pago (entrada USD 0.30 y salida
+  costaría a los precios de lista de `gemini-3.5-flash-lite` en el nivel de pago (entrada USD 0.30 y salida
   USD 2.50 por millón de tokens, el razonamiento se cobra como salida). En las corridas de referencia fue de
   USD 0.07 a 0.09 (few-shot), alrededor de 0.15 (Reflexion) y 0.09 a 0.14 (ExpeL).
 - **Datos en la capa gratuita.** En el nivel gratuito Google puede usar lo que enviás para mejorar sus
   productos. Acá todo es sintético, pero no uses estas demos con datos reales.
-- **Disponibilidad del modelo.** Estas demos usan `gemini-2.5-flash`, y Google informó que limita el acceso a
+- **Disponibilidad del modelo.** Estas demos usan `gemini-3.5-flash-lite`, y Google informó que limita el acceso a
   los modelos 2.5 a quienes ya los usaron. Si tu key es nueva y la primera llamada falla porque el modelo no
   está disponible, probá otro con `DEMO_MODEL` (por ejemplo `gemini-3.8-flash`). Los resultados de abajo son
-  de `gemini-2.5-flash` y con otro modelo van a ser distintos.
+  de `gemini-3.5-flash-lite` y con otro modelo van a ser distintos.
 
 ## Resultados de referencia
 
-Son corridas del profesor con `gemini-2.5-flash`, en octubre de 2026, hechas con el mismo modelo pero
+Son corridas del profesor con `gemini-3.5-flash-lite`, en octubre de 2026, hechas con el mismo modelo pero
 accedido a través de Vertex AI (todavía no hay una corrida de referencia con una key de AI Studio). Cada
 corrida usa n = 18 por condición (6 tareas nuevas × 3 repeticiones) y 1 intento por tarea. La métrica es el
 acierto al **primer intento** en tareas nuevas.

@@ -19,7 +19,7 @@ Usa una API key gratuita de Google AI Studio, que se configura en .env.
 
 Cuota — atención con gemini-2.5-pro: 2 de las 5 queries de evaluación rutean a
 ese modelo, que suele tener la cuota gratuita más ajustada de los tres. Si te
-da 429 solo ahí, cambiá MODELO_MAP["compleja"] por "gemini-2.5-flash": el
+da 429 solo ahí, cambiá MODELO_MAP["compleja"] por "gemini-3.5-flash-lite": el
 patrón de routing queda idéntico, solo cambian los números de costo. Ver
 "Errores frecuentes" en el README.
 """
@@ -44,12 +44,12 @@ logging.getLogger("google_genai.models").setLevel(logging.ERROR)
 # -------------------------------------------------------
 
 MODELOS_CONFIG = {
-    "gemini-2.5-flash-lite": {
+    "gemini-3.5-flash-lite-lite": {
         "input_cost_per_mtok": 0.10,
         "output_cost_per_mtok": 0.40,
         "descripcion": "Rápido y económico — tareas simples y estructuradas",
     },
-    "gemini-2.5-flash": {
+    "gemini-3.5-flash-lite": {
         "input_cost_per_mtok": 0.30,
         "output_cost_per_mtok": 2.50,
         "descripcion": "Balance costo/rendimiento — análisis moderado",
@@ -65,8 +65,8 @@ MODELOS_CONFIG = {
 # estos números para una decisión real, pueden cambiar.
 
 MODELO_MAP = {
-    "simple": "gemini-2.5-flash-lite",
-    "media": "gemini-2.5-flash",
+    "simple": "gemini-3.5-flash-lite-lite",
+    "media": "gemini-3.5-flash-lite",
     "compleja": "gemini-2.5-pro",
 }
 
@@ -121,7 +121,7 @@ async def ejecutar_agente(agente: LlmAgent, mensaje_usuario: str, app_name: str,
 
 clasificador_agent = LlmAgent(
     name="clasificador_complejidad",
-    model="gemini-2.5-flash-lite",
+    model="gemini-3.5-flash-lite-lite",
     instruction="""
     Clasificás la complejidad de la query que te manda el usuario, para decidir
     a qué modelo de IA rutearla.
@@ -348,7 +348,7 @@ async def main():
 
         clasificacion = await clasificar_complejidad(caso["query"], session_id=f"{session_id}-clf")
         complejidad = clasificacion["complejidad"]
-        modelo_seleccionado = MODELO_MAP.get(complejidad, "gemini-2.5-flash")
+        modelo_seleccionado = MODELO_MAP.get(complejidad, "gemini-3.5-flash-lite")
 
         ejecucion = await ejecutar_con_modelo_ruteado(
             caso["query"], modelo_seleccionado, session_id=f"{session_id}-exec"

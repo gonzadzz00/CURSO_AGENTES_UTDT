@@ -13,7 +13,7 @@ from google import genai
 
 from adk_util import con_reintentos
 
-GEMINI_MODEL = os.environ.get("DEMO_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("DEMO_MODEL", "gemini-3.5-flash-lite")
 _cliente = None
 
 

@@ -16,7 +16,7 @@ En ADK, cualquier función Python se convierte en una tool con solo pasarla en l
 root_agent = Agent(
     name="tools_agent",
     tools=[get_current_date_and_time, get_randomuser_from_ramdomuserme],
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     instruction="...",
 )
 ```
